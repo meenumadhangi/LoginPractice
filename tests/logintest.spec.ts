@@ -7,9 +7,9 @@ import { config } from "../config/config";
 
 test.describe("login tests",()=>{
 
-    test(" positive -validlogin",async({page})=>{
+    test(" positive -validlogin",async({page,context})=>{
 
-        const loginPage = new LoginPage(page);
+        const loginPage = new LoginPage(page,context);
         await loginPage.navigateTo();
       await   loginPage.enterUserName(LoginData.validUser.username);
       await loginPage.enterPassowrd(LoginData.validUser.password);
@@ -17,8 +17,8 @@ test.describe("login tests",()=>{
       await expect(page).toHaveURL(config.dashboardUrl)
 
     })
-    test("negative -loginpage",async({page})=>{
-        const loginPage = new LoginPage(page);
+    test("negative -loginpage",async({page,context})=>{
+        const loginPage = new LoginPage(page,context);
         await loginPage.navigateTo();
       await   loginPage.enterUserName(LoginData.invaliduser.username);
       await loginPage.enterPassowrd(LoginData.invaliduser.password);
@@ -26,6 +26,7 @@ test.describe("login tests",()=>{
       await expect(page.locator("#error")).toBeVisible();
     })
 })
+console.log("practice ci/cd");
 
 
 

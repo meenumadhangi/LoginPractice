@@ -37,3 +37,4 @@ export class LoginPage extends BrowserInteractionImp{
         await this.click(this.submit);
     }
 }
+console.log("Git Practice");
