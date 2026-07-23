@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { BrowserContext, Locator, Page } from "@playwright/test";
 import { BrowserInteractionImp } from "../utilities/BrowserImplementation.ts";
 import { config } from "../config/config.ts";
 
@@ -9,9 +9,10 @@ export class LoginPage extends BrowserInteractionImp{
     submit:Locator;
     
 
-    constructor(page:Page){
+    constructor(page:Page,context:BrowserContext){
         super(page);
         this.page=page;
+        
         this.userName=page.locator("#username");
         this.password=page.locator("#password");
         this.submit=page.locator("#submit");
